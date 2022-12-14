@@ -2,65 +2,65 @@
 
 **mv - Move (or rename) files / move directory**
 
--i, --interactive prompt before overwriting
--f, --force do not prompt before overwriting
--n, --no-clobber do not overwrite an existing file
+* -i, --interactive prompt before overwriting
+* -f, --force do not prompt before overwriting
+* -n, --no-clobber do not overwrite an existing file
 
 **cp - Copy files and directories**
 
--s, --symbolic-link make symbolic links instead of copying
--l, --link hard link files instead of copying
--R, -r, --recursive copy directories recursively
--i, --interactive prompt before overwriting (overrides a previous -n option)
+* -s, --symbolic-link make symbolic links instead of copying
+* -l, --link hard link files instead of copying
+* -R, -r, --recursive copy directories recursively
+* -i, --interactive prompt before overwriting (overrides a previous -n option)
 
 **rm - Remove files or directories**
 
--f, --force ignore nonexistent files, never prompt
--r, -R, --recursive remove directories and their contents recursively
--i    prompt before every removal
--I     prompt once before removing more than three files, or when removing recursively. Less intrusive than -i, while still giving protection against most mistakes.
+* -f, --force ignore nonexistent files, never prompt
+* -r, -R, --recursive remove directories and their contents recursively
+* -i    prompt before every removal
+* -I     prompt once before removing more than three files, or when removing recursively. Less intrusive than -i, while still giving protection against most mistakes.
 
 cat - Concatenate files and print on the standard output
 
--n, --number number all output lines
--s, --squeeze-blank suppress repeated empty output lines
+* -n, --number number all output lines
+* -s, --squeeze-blank suppress repeated empty output lines
 
 **Print the first 10 lines of each FILE to standard output.**
-head – output the first part of files
+* head – output the first part of files
 
 **Print the last 10 lines of each FILE to standard output.**
-tail – output the last part of files
+* tail – output the last part of files
 
 
 ## Find Command
 ### To run a case-insensitive search, change the -name option with -iname:
 
-find /home/linuxize -type f -name document.pdf
-find /home/linuxize -type f -iname document.pdf
+* find /home/linuxize -type f -name document.pdf
+* find /home/linuxize -type f -iname document.pdf
 
 ### For instance, to find all directories in the current working directory, you would use:
 
-find . -type d
+* find . -type d
 
 The common example would be to recursively change the website file permissions to 644 and directory permissions to 755 using the chmod command:
 
-find /var/www/my_website -type d -exec chmod 0755 {} \;
-find /var/www/my_website -type f -exec chmod 0644 {} \;
-find /var/log/nginx -type f -name '*.log.gz'
-find /etc/dovecot/conf.d -name "*.conf" -mtime 5
-find /var/log/ -name `*. temp` -delete
+* find /var/www/my_website -type d -exec chmod 0755 {} \;
+* find /var/www/my_website -type f -exec chmod 0644 {} \;
+* find /var/log/nginx -type f -name '*.log.gz'
+* find /etc/dovecot/conf.d -name "*.conf" -mtime 5
+* find /var/log/ -name `*. temp` -delete
 
 ### Process
 
-ps -e | grep chromium
-ps -ef | grep $USER
-ps aux | grep artha
+* ps -e | grep chromium
+* ps -ef | grep $USER
+* ps aux | grep artha
 
 ### Linux Admin Commands
 
-1) useradd/adduser
-2) deluser/userdel
-3) passwd – change user password
+* useradd/adduser
+* deluser/userdel
+* passwd – change user password
 
 ### UFW
 * sudo ufw status numbered verbose
@@ -76,14 +76,14 @@ ps aux | grep artha
 
 
 ### Wget
-wget -O [file_name] [URL]
-wget -mk -w 20 http://www.example.com/
+* wget -O [file_name] [URL]
+* wget -mk -w 20 http://www.example.com/
 
--m turn on mirroring
--k make links suitable for local browsing
--w wait 20 seconds between each download. This is to avoid placing extra strain on the remote server.
+* -m turn on mirroring
+* -k make links suitable for local browsing
+* -w wait 20 seconds between each download. This is to avoid placing extra strain on the remote server.
 
-wget -b http://archlinux.mirrors.uk2.net/iso/2016.09.03/archlinux-2016.09.03-dual.iso
+**wget -b http://archlinux.mirrors.uk2.net/iso/2016.09.03/archlinux-2016.09.03-dual.iso**
 
 ### curl
 
