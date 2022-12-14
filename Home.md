@@ -1,4 +1,4 @@
-# Linux-Commands wiki!
+# Linux-Commands - QRG
 
 **mv - Move (or rename) files / move directory**
 
@@ -33,10 +33,11 @@ cat - Concatenate files and print on the standard output
 
 
 ## Find Command
-### To run a case-insensitive search, change the -name option with -iname:
-
 * find /home/linuxize -type f -name document.pdf
-* find /home/linuxize -type f -iname document.pdf
+* find /var/log/nginx -type f -name '*.log.gz'
+* find /etc/dovecot/conf.d -name "*.conf" -mtime 5
+* find /var/log/ -name `*. temp` -delete
+* find /home/linuxize -type f -iname document.pdf (case-insensitive search with -iname)
 
 ### For instance, to find all directories in the current working directory, you would use:
 
@@ -46,9 +47,6 @@ The common example would be to recursively change the website file permissions t
 
 * find /var/www/my_website -type d -exec chmod 0755 {} \;
 * find /var/www/my_website -type f -exec chmod 0644 {} \;
-* find /var/log/nginx -type f -name '*.log.gz'
-* find /etc/dovecot/conf.d -name "*.conf" -mtime 5
-* find /var/log/ -name `*. temp` -delete
 
 ### Process
 
@@ -85,9 +83,9 @@ The common example would be to recursively change the website file permissions t
 
 **wget -b http://archlinux.mirrors.uk2.net/iso/2016.09.03/archlinux-2016.09.03-dual.iso**
 
-### curl
+### cURL
 
-**Verify Short URLs
+**Verify Short URLs**
 * curl -sIL http://****.ly/1dadaw | grep ^Location;
 * curl -sIL https://bit.ly/o45vsv | grep -i ^location;
 
@@ -144,11 +142,11 @@ _This command will download 10 files. The first one is the 10.jpg file from the 
 * curl -U user:passphrase -x 192.168.99.1:8888 https://example.com/
 
 #  Monitoring storage space and disk usage
-##  Summarize disk usage of each FILE, recursively for directories.
-du-sh
+- du - estimate file space usage
+  **du-sh**
 
-## Show information about the file system on which each FILE resides, or all file systems by default.
-df–-total  -h
+- df - report file system disk space usage
+  **df–-total  -h**
 
 ## Listing hardware information
 
@@ -179,14 +177,13 @@ df–-total  -h
 
 
 ## CPU monitoring and configuration
-- /proc/cpuinfo
-- uptime
-- loadaverage
-- sar
-- sysctl
+- /proc/cpuinfo - CPU info
+- lscpu - display information about the CPU architecture
+- uptime - Tell how long the system has been running.
+- sysctl - configure kernel parameters at runtime
 
 ## Logs
-- **logrotate** ‐ rotates, compresses, and mails system logs
+- logrotate ‐ rotates, compresses, and mails system logs
 
 ##  Archive and restore utilities
 - tar
@@ -214,7 +211,14 @@ df–-total  -h
     -t, –list: Print a table of contents of all the inputs present.
     -v, –verbose: List the files processed in a particular task.
 
-- dd
+- dd - convert and copy a file
+
+1.    To backup the entire hard disk:          # **dd if=/dev/sda of=/dev/sdb** / #**dd if=/dev/sda of=/dev/sdb conv=noerror, sync**
+2.    To backup a Partition:                   # **dd if=/dev/hda1 of=~/partition.img**
+3.    To create an image of a Hard Disk :      # **dd if=/dev/hda of=~/hdadisk.img**
+4.    To restore using the Hard Disk Image :   # **dd if=hdadisk.img of=/dev/hdb**
+5.    To create CDROM Backup:                  # **dd if=/dev/cdrom of=tgsservice.iso bs=2048**
+  
 
 ## Compression
 - gzip
@@ -224,4 +228,11 @@ df–-total  -h
 - bzip2
 
 - zip
+
+## Bash
+* history - GNU History Library - ` history -c ` - To Clear History
+
+
+
+
 
