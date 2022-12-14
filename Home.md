@@ -48,7 +48,7 @@ The common example would be to recursively change the website file permissions t
 * find /var/www/my_website -type d -exec chmod 0755 {} \;
 * find /var/www/my_website -type f -exec chmod 0644 {} \;
 
-### To Find and Move:
+### To Find and Move or Delete:
 * find -name "*.txt" -type f -print0 | xargs -0 mv -t ~/Downloads/text_directory/
 
   **Simple `find|xargs` approach**
@@ -68,19 +68,19 @@ The -name test comes before the -type test  in order to avoid having to call sta
 
 
 
-### Process
+## Process
 
 * ps -e | grep chromium
 * ps -ef | grep $USER
 * ps aux | grep artha
 
-### Linux Admin Commands
+## Linux Admin Commands
 
 * useradd/adduser
 * deluser/userdel
 * passwd – change user password
 
-### UFW
+##  UFW
 * sudo ufw status numbered verbose
 * sudo ufw status numbered
 * sudo ufw insert 1 deny from 182.254.0.0/16 to any
@@ -93,7 +93,7 @@ The -name test comes before the -type test  in order to avoid having to call sta
 * systemctl status nginx
 
 
-### Wget
+## Wget
 * wget -O [file_name] [URL]
 * wget -mk -w 20 http://www.example.com/
 
@@ -103,7 +103,7 @@ The -name test comes before the -type test  in order to avoid having to call sta
 
 **wget -b http://archlinux.mirrors.uk2.net/iso/2016.09.03/archlinux-2016.09.03-dual.iso**
 
-### cURL
+## cURL
 
 **Verify Short URLs**
 * curl -sIL http://****.ly/1dadaw | grep ^Location;
