@@ -86,8 +86,16 @@ wget -mk -w 20 http://www.example.com/
 wget -b http://archlinux.mirrors.uk2.net/iso/2016.09.03/archlinux-2016.09.03-dual.iso
 
 ### curl
+
+**Verify Short URLs
 * curl -sIL http://****.ly/1dadaw | grep ^Location;
-* curl http://wttr.in/LOCATION
+* curl -sIL https://bit.ly/o45vsv | grep -i ^location;
+
+**Weather**
+* curl http://wttr.in/LOCATION**
+* curl https://v2.wttr.in/LOCATION**
+
+**Find external IP info**
 * curl ipinfo.io
 * curl -s https://4.ifcfg.me
 * curl -s http://whatismyip.akamai.com
@@ -95,14 +103,45 @@ wget -b http://archlinux.mirrors.uk2.net/iso/2016.09.03/archlinux-2016.09.03-dua
 * curl -s icanhazip.com
 * curl ipinfo.io/2x7.4x.x3.x1
 * curl ifconfig.me/2xy.x6.x3.4x
-* curl -O -C - https://www.linuxvoice.com/issues/016/Linux-Voice-Issue-016.pdf
+
+**Download File**
+* curl -O -C - https://www.&&&&&.pdf
+* curl -o pic-of-the-day.jpg https://apod.nasa.gov/apod/image/1912/Orava_Duskova_WinterHexagon.jpg
+* curl -O https://apod.nasa.gov/apod/image/1912/Orava_Duskova_WinterHexagon.jpg
+* curl --remote-name https://apod.nasa.gov/apod/image/1912/Orava_Duskova_WinterHexagon.jpg
+
+**Download Multiple Files**
 * curl -O file1.txt -O file2.pdf -O file3.zip
+* curl -O https://apod.nasa.gov/apod/image/1912/Orava_Duskova_WinterHexagon.jpg \
+-O https://persiadigest.com/uploads/gallery/1547451742.jpg \
+-O https://persiadigest.com/uploads/gallery/1547452172.jpg
+
+**Download Files using Parts of URLs**
+curl -O https://pictures.com/uploads/gallery/10[1-10:1].jpg
+_This command will download 10 files. The first one is the 10.jpg file from the above URL, and the next 9 will increase with the step value of 1._
+
+**Check Whether a Site is Down**
 * curl -Is https://www.twitter.com -L | grep HTTP/
+* curl -Is https://www.facebook.com -L | head -n 1
+
+**Transferring Files**
 * cat textfile.txt | curl -F 'clbin=<-' https://clbin.com
 * curl -F 'clbin=@image.png' https://clbin.com
 * curl -sIL http://xyz.ly/1lTcaiu | grep ^Location;
 * curl --upload-file bunnies.jpg https://transfer.sh/bunnies.jpg
 * curl -i -F filedata=@/tmp/hello.txt -F filedata=@/tmp/hello2.txt https://transfer.sh/
+
+**Encrypt the file using GPG and upload it to transfer.sh**
+*cat test.txt|gpg -ac -o-|curl -X PUT --upload-file "-" https://transfer.sh/test.txt
+**Command to to download this file and decrypt it.**
+* curl https://transfer.sh/1h4tfs/test.txt|gpg -o- > test.txt
+
+**Get the HTTP Headers of a Web Page**
+* curl -I --http2 https://www.ubuntu.com/
+
+**Use Proxy with Curl**
+* curl -x 192.168.99.1:8888 https://example.com/
+* curl -U user:passphrase -x 192.168.99.1:8888 https://example.com/
 
 #  Monitoring storage space and disk usage
 ##  Summarize disk usage of each FILE, recursively for directories.
@@ -115,29 +154,28 @@ df–-total  -h
 
 - dmidecode - BIOS
 - lshw - list hardware
-- lspci
-- lsusb
-- dmidecode
--lsdev - display information about installed hardware
--lsusb - list USB devices
--lspci - list all PCI devices
--lsblk - list block devices
+- lspci - list all PCI devices
+- lsusb - list USB devices
+- dmidecode - DMI table decoder
+- lsdev - display information about installed hardware
+- lsusb - list USB devices
+- lspci - list all PCI devices
+- lsblk - list block devices
 - dmesg - print or control the kernel ring buffer
-
--lpr
--lpq
-lsmod - Show the status of modules in the Linux Kernel
-insmod - Simple program to insert a module into the Linux Kernel
-modprobe - Add and remove modules from the Linux Kernel
-modinfo - Show information about a Linux Kernel module
-rmmod - Simple program to remove a module from the Linux Kernel
-depmod - Generate modules.dep and map files.
+- lpr - print files
+- lpq - show printer queue status
+- lsmod - Show the status of modules in the Linux Kernel
+- insmod - Simple program to insert a module into the Linux Kernel
+- modprobe - Add and remove modules from the Linux Kernel
+- modinfo - Show information about a Linux Kernel module
+- rmmod - Simple program to remove a module from the Linux Kernel
+- depmod - Generate modules.dep and map files.
 
 ## Diagnostic tools
-nmtui - Text User Interface for controlling NetworkManager
-nmcli - command-line tool for controlling NetworkManager
-iwconfig - configure a wireless network interface
-ss - another utility to investigate sockets
+- nmtui - Text User Interface for controlling NetworkManager
+- nmcli - command-line tool for controlling NetworkManager
+- iwconfig - configure a wireless network interface
+- ss - another utility to investigate sockets
 
 
 ## CPU monitoring and configuration
@@ -148,17 +186,42 @@ ss - another utility to investigate sockets
 - sysctl
 
 ## Logs
-- logrotate ‐ rotates, compresses, and mails system logs
+- **logrotate** ‐ rotates, compresses, and mails system logs
 
 ##  Archive and restore utilities
 - tar
+
+    **tar -czvf name-of-archive.tar.gz /path/to/directory-or-file**
+
+    -c: Create an archive.
+    -x: --extract
+    -z: Compress the archive with gzip.
+    -v: Display progress in the terminal while creating the archive, also known as “verbose” mode.
+    -f: Allows you to specify the filename of the archive.
+
+**Run "tar -czvf (archive name).tar.gz (pathtofile)” in the Terminal to compress a file or folder. To extract an archive to the current folder, run the command “tar -xzvf (archive file)".**
+
 - cpio
+    
+    **cpio -o < name-list > archive**
+    **cpio -ov < name-list > archive**
+ 
+    **cpio -iv < archive**
+   
+    -i, –extract: Extract files from an archive and it runs only in copy-in mode.
+    -o, –create: Create the archive and it runs only in copy-out mode.
+    -p, –pass-through: Run in copy-pass mode.
+    -t, –list: Print a table of contents of all the inputs present.
+    -v, –verbose: List the files processed in a particular task.
+
 - dd
 
 ## Compression
 - gzip
-- xz
-- bzip2
-- zip
 
+- xz
+
+- bzip2
+
+- zip
 
