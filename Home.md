@@ -1,52 +1,44 @@
-# Welcome to the Linux-Commands wiki!
+# Linux-Commands wiki!
 
-**mv – move (or rename) files / move directory**
+**mv - Move (or rename) files / move directory**
 
 -i, --interactive prompt before overwriting
 -f, --force do not prompt before overwriting
 -n, --no-clobber do not overwrite an existing file
 
- 
-**cp - copy files and directories**
+**cp - Copy files and directories**
 
 -s, --symbolic-link make symbolic links instead of copying
 -l, --link hard link files instead of copying
 -R, -r, --recursive copy directories recursively
 -i, --interactive prompt before overwriting (overrides a previous -n option)
 
-**rm     – remove files or directories**
+**rm - Remove files or directories**
 
 -f, --force ignore nonexistent files, never prompt
 -r, -R, --recursive remove directories and their contents recursively
 -i    prompt before every removal
 -I     prompt once before removing more than three files, or when removing recursively. Less intrusive than -i, while still giving protection against most mistakes.
 
-cat   – concatenate files and print on the standard output
+cat - Concatenate files and print on the standard output
 
 -n, --number number all output lines
 -s, --squeeze-blank suppress repeated empty output lines
 
+**Print the first 10 lines of each FILE to standard output.**
 head – output the first part of files
-Print the first 10 lines of each FILE to standard output.
 
+**Print the last 10 lines of each FILE to standard output.**
 tail – output the last part of files
-Print the last 10 lines of each FILE to standard output.
 
-Find Command
 
-To run a case-insensitive search, change the -name option with -iname:
+## Find Command
+### To run a case-insensitive search, change the -name option with -iname:
 
 find /home/linuxize -type f -name document.pdf
 find /home/linuxize -type f -iname document.pdf
-f: a regular file
-d: directory
-l: symbolic link
-c: character devices
-b: block devices
-p: named pipe (FIFO)
-s: socket
 
-For instance, to find all directories in the current working directory, you would use:
+### For instance, to find all directories in the current working directory, you would use:
 
 find . -type d
 
@@ -58,38 +50,32 @@ find /var/log/nginx -type f -name '*.log.gz'
 find /etc/dovecot/conf.d -name "*.conf" -mtime 5
 find /var/log/ -name `*. temp` -delete
 
-Process
+### Process
 
 ps -e | grep chromium
 ps -ef | grep $USER
 ps aux | grep artha
 
-Linux Admin Commands
+### Linux Admin Commands
 
-1)  useradd/adduser
+1) useradd/adduser
 2) deluser/userdel
 3) passwd – change user password
 
-sudo dpkg -i teamviewer.deb
-
-apt remove
-apt purge
-apt search
-
-UFW
-sudo ufw status numbered verbose
-sudo ufw status numbered
-sudo ufw insert 1 deny from 182.254.0.0/16 to any
-sudo ufw insert 1 deny from 182.254.0.0/16 to any
-sudo ufw insert 1 deny from 123.58.0.0/16 to any
-sudo ufw deny from 15.15.15.51
-sudo ufw delete 3
-sudo ufw allow ssh
-sudo ufw insert 13 allow 'Nginx HTTP'
-systemctl status nginx
+### UFW
+* sudo ufw status numbered verbose
+* sudo ufw status numbered
+* sudo ufw insert 1 deny from 182.254.0.0/16 to any
+* sudo ufw insert 1 deny from 182.254.0.0/16 to any
+* sudo ufw insert 1 deny from 123.58.0.0/16 to any
+* sudo ufw deny from 15.15.15.51
+* sudo ufw delete 3
+* sudo ufw allow ssh
+* sudo ufw insert 13 allow 'Nginx HTTP'
+* systemctl status nginx
 
 
-Wget
+### Wget
 wget -O [file_name] [URL]
 wget -mk -w 20 http://www.example.com/
 
@@ -99,66 +85,80 @@ wget -mk -w 20 http://www.example.com/
 
 wget -b http://archlinux.mirrors.uk2.net/iso/2016.09.03/archlinux-2016.09.03-dual.iso
 
-curl
-curl -sIL http://buff.ly/1lTcZSM | grep ^Location;
+### curl
+* curl -sIL http://****.ly/1dadaw | grep ^Location;
+* curl http://wttr.in/LOCATION
+* curl ipinfo.io
+* curl -s https://4.ifcfg.me
+* curl -s http://whatismyip.akamai.com
+* curl ifconfig.me
+* curl -s icanhazip.com
+* curl ipinfo.io/2x7.4x.x3.x1
+* curl ifconfig.me/2xy.x6.x3.4x
+* curl -O -C - https://www.linuxvoice.com/issues/016/Linux-Voice-Issue-016.pdf
+* curl -O file1.txt -O file2.pdf -O file3.zip
+* curl -Is https://www.twitter.com -L | grep HTTP/
+* cat textfile.txt | curl -F 'clbin=<-' https://clbin.com
+* curl -F 'clbin=@image.png' https://clbin.com
+* curl -sIL http://xyz.ly/1lTcaiu | grep ^Location;
+* curl --upload-file bunnies.jpg https://transfer.sh/bunnies.jpg
+* curl -i -F filedata=@/tmp/hello.txt -F filedata=@/tmp/hello2.txt https://transfer.sh/
 
-curl http://wttr.in/LOCATION
-
-External IP
-
-curl ipinfo.io
-curl -s https://4.ifcfg.me
-curl -s http://whatismyip.akamai.com
-curl ifconfig.me
-curl -s icanhazip.com
-
-Any external IP
-
-curl ipinfo.io/207.46.13.41
-curl ifconfig.me/207.46.13.41
-
-Download Files
-
-curl -O -C - https://www.linuxvoice.com/issues/016/Linux-Voice-Issue-016.pdf
-
-Download multiple files
-
-curl -O file1.txt -O file2.pdf -O file3.zip
-
-Check If a Website Is Down
-curl -Is https://www.twitter.com -L | grep HTTP/
-
-clbin
-
-cat textfile.txt | curl -F 'clbin=<-' https://clbin.com
-
-It also supports image uploads (PNG, JPG, and GIF):
-
-curl -F 'clbin=@image.png' https://clbin.com
-
-https://clbin.com/
-
-Expand Shortened URLs
-curl -sIL http://buff.ly/1lTcZSM | grep ^Location;
-
-transfer,sh
-
-curl --upload-file bunnies.jpg https://transfer.sh/bunnies.jpg
-curl -i -F filedata=@/tmp/hello.txt -F filedata=@/tmp/hello2.txt https://transfer.sh/
-
-Monitoring storage space and disk usage
-
+#  Monitoring storage space and disk usage
+##  Summarize disk usage of each FILE, recursively for directories.
 du-sh
-Summarize disk usage of each FILE, recursively for directories.
-Show information about the file system on which each FILE resides, or all file systems by default.
+
+## Show information about the file system on which each FILE resides, or all file systems by default.
 df–-total  -h
 
-Listing hardware information
+## Listing hardware information
 
+- dmidecode - BIOS
+- lshw - list hardware
 - lspci
-
 - lsusb
-
 - dmidecode
+-lsdev - display information about installed hardware
+-lsusb - list USB devices
+-lspci - list all PCI devices
+-lsblk - list block devices
+- dmesg - print or control the kernel ring buffer
+
+-lpr
+-lpq
+lsmod - Show the status of modules in the Linux Kernel
+insmod - Simple program to insert a module into the Linux Kernel
+modprobe - Add and remove modules from the Linux Kernel
+modinfo - Show information about a Linux Kernel module
+rmmod - Simple program to remove a module from the Linux Kernel
+depmod - Generate modules.dep and map files.
+
+## Diagnostic tools
+nmtui - Text User Interface for controlling NetworkManager
+nmcli - command-line tool for controlling NetworkManager
+iwconfig - configure a wireless network interface
+ss - another utility to investigate sockets
+
+
+## CPU monitoring and configuration
+- /proc/cpuinfo
+- uptime
+- loadaverage
+- sar
+- sysctl
+
+## Logs
+- logrotate ‐ rotates, compresses, and mails system logs
+
+##  Archive and restore utilities
+- tar
+- cpio
+- dd
+
+## Compression
+- gzip
+- xz
+- bzip2
+- zip
 
 
