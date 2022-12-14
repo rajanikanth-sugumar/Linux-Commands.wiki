@@ -48,6 +48,26 @@ The common example would be to recursively change the website file permissions t
 * find /var/www/my_website -type d -exec chmod 0755 {} \;
 * find /var/www/my_website -type f -exec chmod 0644 {} \;
 
+### To Find and Move:
+* find -name "*.txt" -type f -print0 | xargs -0 mv -t ~/Downloads/text_directory/
+
+  **Simple `find|xargs` approach**
+  Find files named core in or below the directory /tmp and delete them.
+
+*   **$ find /tmp -name core -type f -print | xargs /bin/rm -f**
+
+  Note that this will work incorrectly if there are any filenames containing newlines, single or double quotes, or spaces.
+  
+  **Safer `find -print0 | xargs -0` approach**
+Find files named core in or below the directory /tmp and delete them, processing filenames in such a way that file or directory names   containing single or double  quotes,  spaces  or newlines are correctly handled.
+
+*    **$find /tmp -name core -type f -print0 | xargs -0 /bin/rm -f**
+
+
+The -name test comes before the -type test  in order to avoid having to call stat(2) on every file.
+
+
+
 ### Process
 
 * ps -e | grep chromium
@@ -231,6 +251,38 @@ _This command will download 10 files. The first one is the 10.jpg file from the 
 
 ## Bash
 * history - GNU History Library - ` history -c ` - To Clear History
+
+
+## DPKG
+
+*  sudo dpkg -i **cav-linux_x86.deb**
+
+sudo dpkg -i cav-linux_x86.deb
+Selecting previously unselected package cav-linux:i386.
+(Reading database ... 211914 files and directories currently installed.)
+Preparing to unpack cav-linux_x86.deb ...
+**Unpacking cav-linux:i386** (1.1.268025-1) ...
+Setting up cav-linux:i386 (1.1.268025-1) ...
+
+
+*  dpkg --get-selections 
+
+   dpkg --get-selections | **grep cav**
+>> cav-linux:i386	
+
+
+*  sudo dpkg -P **cav-linux:i386**
+
+
+## APT 
+
+
+
+
+
+
+
+
 
 
 
